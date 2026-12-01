@@ -24,6 +24,63 @@ export default function Page() {
     document.title = "OvoTech: the AI operating layer for primary care";
   }, []);
 
+  useEffect(() => {
+    const root = containerRef.current;
+    if (!root) return;
+
+    const tabs = Array.from(root.querySelectorAll<HTMLElement>('.aud .tab'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('.aud .panel'));
+
+    const selectAudience = (index: number) => {
+      if (Number.isNaN(index) || index < 0 || index >= tabs.length) return;
+      tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === index)));
+      panels.forEach((p, k) => p.classList.toggle('on', k === index));
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const audParam = params.get('aud');
+    if (audParam !== null && /^[0-2]$/.test(audParam)) {
+      selectAudience(Number(audParam));
+      if (window.location.hash === '#for') {
+        const forEl = document.getElementById('for');
+        if (forEl) {
+          requestAnimationFrame(() => forEl.scrollIntoView());
+        }
+      }
+    }
+
+    const onTabClick = (e: Event) => {
+      const target = e.currentTarget as HTMLElement;
+      const idx = Number(target.dataset.i);
+      selectAudience(idx);
+    };
+
+    const onAudLinkClick = (e: Event) => {
+      const target = e.currentTarget as HTMLAnchorElement;
+      const idx = Number(target.dataset.aud);
+      if (Number.isNaN(idx)) return;
+      e.preventDefault();
+      selectAudience(idx);
+      window.history.replaceState(null, '', `/?aud=${idx}#for`);
+      const forEl = document.getElementById('for');
+      if (forEl) {
+        forEl.scrollIntoView({ behavior: 'smooth' });
+      }
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
+    };
+
+    tabs.forEach((t) => t.addEventListener('click', onTabClick));
+    const audLinks = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-aud]'));
+    audLinks.forEach((a) => a.addEventListener('click', onAudLinkClick));
+
+    return () => {
+      tabs.forEach((t) => t.removeEventListener('click', onTabClick));
+      audLinks.forEach((a) => a.removeEventListener('click', onAudLinkClick));
+    };
+  }, []);
+
   return (
     <div 
       ref={containerRef}
@@ -144,12 +201,7 @@ const htmlContent = `<style>html{scroll-behavior:smooth}[id]{scroll-margin-top:9
 <a href="/privacy" class="privacy-link">Privacy notice</a></footer><a id="toTop" href="#top" aria-label="Back to top" style="position: fixed; right: 28px; bottom: 28px; z-index: 60; width: 54px; height: 54px; border-radius: 50%; background: #2F6BE0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 30px rgba(8,27,60,0.35)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></a>
 <script>(function(){var t=document.getElementById("toTop");function u(){t.classList.toggle("show",window.scrollY>500)}window.addEventListener("scroll",u,{passive:true});u();t.addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"})});})();</script><script>
 (function(){var w=["codes your clinical letters","routes your results","drafts and tracks your referrals","processes repeat requests","closes your QOF gaps"],i=0,e=document.getElementById("rotw");
-setInterval(function(){e.classList.add("rw-out");setTimeout(function(){i=(i+1)%w.length;e.textContent=w[i];e.classList.remove("rw-out");},350);},2800);
-var tabs=[].slice.call(document.querySelectorAll(".aud .tab")),pans=[].slice.call(document.querySelectorAll(".aud .panel"));
-function sel(n){tabs.forEach(function(t,k){t.setAttribute("aria-selected",k==n)});pans.forEach(function(p,k){p.classList.toggle("on",k==n)});}
-tabs.forEach(function(t){t.addEventListener("click",function(){sel(+t.dataset.i)})});
-document.querySelectorAll("[data-aud]").forEach(function(a){a.addEventListener("click",function(){sel(+a.dataset.aud)})});
-var m=location.search.match(/aud=(\d)/);if(m)sel(+m[1]);
+if(e){setInterval(function(){e.classList.add("rw-out");setTimeout(function(){i=(i+1)%w.length;e.textContent=w[i];e.classList.remove("rw-out");},350);},2800);}
 })();
 </script><script src="/assets/v3.js"></script>
 <script src="/assets/ovo-chat.js"></script>
