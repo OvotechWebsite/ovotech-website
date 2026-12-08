@@ -38,7 +38,7 @@ const footerHtml = `<footer style="flex-grow: 1; background: #061430; color: #B4
 <span>© 2026 OvoTech. An iTANZ Group product.</span>
 <div style="display: flex; gap: 28px"></div>
 </div>
-<a href="/privacy" class="privacy-link">Privacy &amp; Transparency Notice</a></footer>`;
+<a href="/privacy" target="_blank" rel="noopener noreferrer" class="privacy-link">Privacy &amp; Transparency Notice</a></footer>`;
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (

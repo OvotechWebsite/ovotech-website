@@ -216,7 +216,7 @@ input:focus{outline:2px solid #2F6BE0;outline-offset:1px}
 <span>© 2026 OvoTech. An iTANZ Group product.</span>
 <div style="display: flex; gap: 28px"></div>
 </div>
-<a href="/privacy" class="privacy-link">Privacy &amp; Transparency Notice</a></footer>
+<a href="/privacy" target="_blank" rel="noopener noreferrer" class="privacy-link">Privacy &amp; Transparency Notice</a></footer>
 
 </div>
 <script>

@@ -149,7 +149,7 @@ a{color:#2458C7;text-decoration:none}a:hover{color:#1B4596}
 <span>© 2026 OvoTech. An iTANZ Group product.</span>
 <div style="display: flex; gap: 28px"></div>
 </div>
-<a href="/privacy" class="privacy-link">Privacy &amp; Transparency Notice</a></footer>
+<a href="/privacy" target="_blank" rel="noopener noreferrer" class="privacy-link">Privacy &amp; Transparency Notice</a></footer>
 
 </div>
 <a id="toTop" href="#top" aria-label="Back to top" style="position: fixed; right: 28px; bottom: 28px; z-index: 60; width: 54px; height: 54px; border-radius: 50%; background: #2F6BE0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 30px rgba(8,27,60,0.35)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></a>

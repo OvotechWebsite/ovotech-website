@@ -422,7 +422,7 @@ g('lb_fte').textContent=h>=0?'days a month back for the team':'extra days a mont
 <span>© 2026 OvoTech. An iTANZ Group product.</span>
 <div style="display: flex; gap: 28px"></div>
 </div>
-<a href="/privacy" class="privacy-link">Privacy &amp; Transparency Notice</a></footer>
+<a href="/privacy" target="_blank" rel="noopener noreferrer" class="privacy-link">Privacy &amp; Transparency Notice</a></footer>
 
 </div>
 <script>
