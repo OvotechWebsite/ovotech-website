@@ -24,6 +24,53 @@ export default function Page() {
     document.title = "OvoTech resources and FAQs";
   }, []);
 
+  useEffect(() => {
+    const faqContainer = containerRef.current?.querySelector('#faq');
+    if (!faqContainer) return;
+
+    const faqs: [string, string][] = [
+      ['What is OvoTech?', 'OvoTech is the AI operating layer for UK primary care. It takes on the operational and administrative work around care, starting with Medical Coding, across the clinical systems your practice already uses.'],
+      ['Does OvoTech make clinical decisions?', 'No. OvoTech is operational and administrative. It is not a medical device and does not make clinical decisions. It suggests, and an authorised person reviews and decides.'],
+      ['What does OvoTech Medical Coding do?', 'It reads incoming clinical correspondence, extracts the clinical content, suggests SNOMED CT UK codes with the supporting text and a confidence score, and adds approved codes to the patient record.'],
+      ['Which coding terminology does it use?', 'SNOMED CT UK, the national clinical terminology. Every suggestion is validated against the official UK release.'],
+      ['How does human review work?', 'Reviewers see the document, the highlighted source text and the suggested code side by side, then accept, amend or reject. GPs can override at any point, and nothing is filed without explicit approval.'],
+      ['Which systems does OvoTech integrate with?', 'OvoTech connects to clinical systems through NHS IM1, uses Docman for incoming correspondence, and supports HL7 FHIR for standards-based exchange. The Integrations page has the full list.'],
+      ['Where is patient data stored?', 'In the UK. Data is encrypted in transit and at rest, handled as special-category data under UK GDPR, and covered by a data processing agreement and DPIA for every practice.'],
+      ['What happens when the AI isn’t sure?', 'Borderline suggestions are flagged for careful review. Where confidence is low, OvoTech makes no suggestion at all and the item goes to manual coding.'],
+      ['Is every action audited?', 'Yes. Every suggestion, decision and rule change is written to an immutable, tamper-evident audit trail.'],
+      ['Can we configure OvoTech to our practice?', 'Yes. Document types, reviewers, thresholds, coding lists, routing and escalation are all set per practice, and practice managers change rules in the browser.'],
+      ['What does OvoTech cover beyond coding?', 'Eight modules on one engine: Medical Coding, Blood Test and Pathology, Referral Management, Repeat Prescriptions, QOF Optimisation, Discharge Summary, Clinical Intelligence and Analytics, and Population Health Intelligence.'],
+    ];
+
+    let openIndex = 0;
+
+    const renderFaqs = () => {
+      faqContainer.innerHTML = faqs
+        .map(([q, a], i) => {
+          const isOpen = openIndex === i;
+          return `<div style="border-bottom:1px solid #E2E8F0"><button type="button" class="faq" data-i="${i}" aria-expanded="${isOpen}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;background:transparent;border:none;padding:24px 12px;text-align:left;font-size:19px;font-weight:700;color:#081B3C;cursor:pointer"><span>${q}</span><span style="flex-shrink:0;width:34px;height:34px;border-radius:50%;background:${isOpen ? '#2F6BE0' : '#EAF2FF'};color:${isOpen ? '#FFFFFF' : '#2458C7'};display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600">${isOpen ? '\u2212' : '+'}</span></button>${isOpen ? `<p style="margin:0;padding:0 70px 26px 12px;font-size:17px;line-height:1.7;color:#3D4655">${a}</p>` : ''}</div>`;
+        })
+        .join('');
+    };
+
+    const handleClick = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      const btn = target?.closest('button.faq') as HTMLButtonElement | null;
+      if (!btn) return;
+      const idx = Number(btn.dataset.i);
+      if (Number.isNaN(idx)) return;
+      openIndex = openIndex === idx ? -1 : idx;
+      renderFaqs();
+    };
+
+    faqContainer.addEventListener('click', handleClick);
+    renderFaqs();
+
+    return () => {
+      faqContainer.removeEventListener('click', handleClick);
+    };
+  }, []);
+
   return (
     <div 
       ref={containerRef}
@@ -117,27 +164,6 @@ button{font-family:inherit;cursor:pointer}
 <a href="/privacy" target="_blank" rel="noopener noreferrer" class="privacy-link">Privacy &amp; Transparency Notice</a></footer>
 
 </div>
-<script>
-var Q=[
-      ['What is OvoTech?', 'OvoTech is the AI operating layer for UK primary care. It takes on the operational and administrative work around care, starting with Medical Coding, across the clinical systems your practice already uses.'],
-      ['Does OvoTech make clinical decisions?', 'No. OvoTech is operational and administrative. It is not a medical device and does not make clinical decisions. It suggests, and an authorised person reviews and decides.'],
-      ['What does OvoTech Medical Coding do?', 'It reads incoming clinical correspondence, extracts the clinical content, suggests SNOMED CT UK codes with the supporting text and a confidence score, and adds approved codes to the patient record.'],
-      ['Which coding terminology does it use?', 'SNOMED CT UK, the national clinical terminology. Every suggestion is validated against the official UK release.'],
-      ['How does human review work?', 'Reviewers see the document, the highlighted source text and the suggested code side by side, then accept, amend or reject. GPs can override at any point, and nothing is filed without explicit approval.'],
-      ['Which systems does OvoTech integrate with?', 'OvoTech connects to clinical systems through NHS IM1, uses Docman for incoming correspondence, and supports HL7 FHIR for standards-based exchange. The Integrations page has the full list.'],
-      ['Where is patient data stored?', 'In the UK. Data is encrypted in transit and at rest, handled as special-category data under UK GDPR, and covered by a data processing agreement and DPIA for every practice.'],
-      ['What happens when the AI isn’t sure?', 'Borderline suggestions are flagged for careful review. Where confidence is low, OvoTech makes no suggestion at all and the item goes to manual coding.'],
-      ['Is every action audited?', 'Yes. Every suggestion, decision and rule change is written to an immutable, tamper-evident audit trail.'],
-      ['Can we configure OvoTech to our practice?', 'Yes. Document types, reviewers, thresholds, coding lists, routing and escalation are all set per practice, and practice managers change rules in the browser.'],
-      ['What does OvoTech cover beyond coding?', 'Eight modules on one engine: Medical Coding, Blood Test and Pathology, Referral Management, Repeat Prescriptions, QOF Optimisation, Discharge Summary, Clinical Intelligence and Analytics, and Population Health Intelligence.']
-    ];
-var open=0;
-function draw(){var h='';Q.forEach(function(p,i){var on=open===i;
-h+='<div style="border-bottom:1px solid #E2E8F0"><button type="button" class="faq" data-i="'+i+'" aria-expanded="'+on+'" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;background:transparent;border:none;padding:24px 12px;text-align:left;font-size:19px;font-weight:700;color:#081B3C"><span>'+p[0]+'</span><span style="flex-shrink:0;width:34px;height:34px;border-radius:50%;background:'+(on?'#2F6BE0':'#EAF2FF')+';color:'+(on?'#FFFFFF':'#2458C7')+';display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600">'+(on?'\u2212':'+')+'</span></button>'+(on?'<p style="margin:0;padding:0 70px 26px 12px;font-size:17px;line-height:1.7;color:#3D4655">'+p[1]+'</p>':'')+'</div>';});
-document.getElementById('faq').innerHTML=h;}
-document.getElementById('faq').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i;open=open===i?-1:i;draw();});
-draw();
-</script>
 <a id="toTop" href="#top" aria-label="Back to top" style="position: fixed; right: 28px; bottom: 28px; z-index: 60; width: 54px; height: 54px; border-radius: 50%; background: #2F6BE0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 30px rgba(8,27,60,0.35)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></a>
 <script>(function(){var t=document.getElementById("toTop");function u(){t.classList.toggle("show",window.scrollY>500)}window.addEventListener("scroll",u,{passive:true});u();t.addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"})});})();</script>
 <script src="/assets/v3.js"></script>
