@@ -770,7 +770,7 @@ section svg.thread{max-width:100%}
 .privacy-page main{max-width:800px;margin:auto;padding:48px 24px 80px;line-height:1.8}
 .privacy-page h1{font-size:clamp(32px,5vw,52px);line-height:1.15;color:#17212F}
 .privacy-page h2{font-size:23px;margin-top:36px;color:#17212F}
-.privacy-page a{color:#2458C7;text-decoration:underline}
+.privacy-page main a{color:#2458C7;text-decoration:underline}
 .privacy-draft{padding:18px;background:#FEF3C7;border:1px solid #F59E0B;border-radius:12px;font-size:14px}
 .privacy-meta{font-size:13px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#2458C7;margin-bottom:8px}
 .privacy-subtitle{font-size:18px;color:#56606E;margin:-8px 0 28px}
