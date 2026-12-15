@@ -4,7 +4,7 @@ import Script from 'next/script';
 export const metadata: Metadata = {
   title: 'Privacy and Transparency Notice | OvoTech',
   description:
-    'Privacy and Transparency Notice (OTN-PTN-002 / Version 1.1) for OvoTech GP Surgeries Automation by OVO TECH (NW) LTD.',
+    'Privacy and Transparency Notice (OTN-PTN-002 / Version 1.2) for OvoTech GP Surgeries Automation by OVO TECH (NW) LTD.',
 };
 
 const headerHtml = `<header id="top" class="hdr">
@@ -52,9 +52,9 @@ export default function PrivacyPage() {
       </a>
       <div dangerouslySetInnerHTML={{ __html: headerHtml }} suppressHydrationWarning />
       <main id="main-content" tabIndex={-1}>
-        <p className="privacy-meta">OVO TECH (NW) LTD &middot; PUBLIC NOTICE</p>
+        <p className="privacy-meta">OVOTECH &middot; OTN-PTN-002 / v1.2</p>
         <h1>Privacy and Transparency Notice</h1>
-        <p className="privacy-subtitle">OvoTech GP Surgeries Automation</p>
+        <p className="privacy-subtitle">OvoTech GP Surgeries Automation | OVO TECH (NW) LTD</p>
 
         <div className="privacy-table-wrap">
           <table className="privacy-table">
@@ -69,31 +69,31 @@ export default function PrivacyPage() {
                 <td>
                   <strong>Reference / version</strong>
                 </td>
-                <td>OTN-PTN-002 / 1.1</td>
+                <td>OTN-PTN-002 / 1.2</td>
               </tr>
               <tr>
                 <td>
                   <strong>Classification</strong>
                 </td>
-                <td>Public</td>
+                <td>Public on publication</td>
               </tr>
               <tr>
                 <td>
                   <strong>Prepared</strong>
                 </td>
-                <td>8 December 2026</td>
+                <td>14 December 2026</td>
               </tr>
               <tr>
                 <td>
                   <strong>DPO approval / effective date</strong>
                 </td>
-                <td>Abdullah Muttaqui (DPO), 8 December 2026; effective on publication</td>
+                <td>Abdullah Muttaqui, 15 December 2026; effective on publication</td>
               </tr>
               <tr>
                 <td>
-                  <strong>Next review</strong>
+                  <strong>Review</strong>
                 </td>
-                <td>By 8 December 2027, or sooner if required</td>
+                <td>Within 12 months of publication, or sooner on material change</td>
               </tr>
             </tbody>
           </table>
@@ -136,7 +136,7 @@ export default function PrivacyPage() {
           <table className="privacy-table">
             <thead>
               <tr>
-                <th>Category of data</th>
+                <th>Category</th>
                 <th>Whose data</th>
                 <th>Source</th>
               </tr>
@@ -240,9 +240,10 @@ export default function PrivacyPage() {
         <h2>6. Artificial intelligence and automated decisions</h2>
         <p>
           OvoTech uses AI to support clinical document processing, extract relevant information and suggest SNOMED CT
-          codes for human review. AI models run in a self-hosted environment on cloud infrastructure controlled by
-          OvoTech. Patient documents are not sent to external AI model providers, and patient data is not used to train
-          or improve AI models.
+          codes for human review. AI inference uses self-hosted Ollama (llama3.1:8b) on UK infrastructure controlled by
+          OvoTech. Patient documents are not sent to external AI model providers. Practice data, including identifiable,
+          pseudonymised, anonymised or aggregated data and derived prompts, outputs, embeddings and feedback, is not
+          used to train or improve any AI model, during or after the contract.
         </p>
         <p>
           The product is not intended to independently diagnose, monitor or treat medical conditions, make autonomous
@@ -255,9 +256,9 @@ export default function PrivacyPage() {
         <p>
           We use suppliers for hosting, storage, email and support where necessary. Suppliers acting as processors are
           subject to appropriate data processing, confidentiality and security terms. Oracle Cloud Infrastructure (OCI)
-          is identified as the patient-data hosting provider in our current assurance documentation. Other suppliers
-          receive only the data necessary for their authorised function. A list of relevant processors is available on
-          request.
+          is the UK patient-data hosting provider. Other suppliers receive only the data necessary for their authorised
+          function. A list of relevant processors is available on request. Product subprocessors must be authorised
+          under the applicable DPA.
         </p>
         <p>
           Processed information is made available to the GP practice and, where applicable, its patient record system. We
@@ -268,31 +269,34 @@ export default function PrivacyPage() {
 
         <h2>8. International data transfers</h2>
         <p>
-          Our intended patient-data hosting and processing arrangements are UK-based. Overseas support personnel are
-          not authorised to access identifiable patient information under the UK-only practice arrangements. Any change
-          to those arrangements would require prior controller authorisation, appropriate security and transfer
-          assessments, and a lawful transfer mechanism where required.
+          All product data, including patient data, workforce accounts, backups and third-party processing, is hosted
+          and processed in the UK. Remote support access is UK-only. Overseas access and transfers of product data are
+          not permitted under the current service arrangements. Any change would require a written contractual amendment,
+          appropriate assessments and lawful safeguards before implementation.
         </p>
         <p>
-          For account, business-contact and other non-patient information, the locations and safeguards depend on the
-          relevant service and supplier. Before any restricted international transfer, we must establish a lawful
+          For separate corporate business-contact information that is not product data, locations and safeguards depend
+          on the relevant service and supplier. Before any restricted international transfer, we must establish a lawful
           transfer mechanism, such as applicable UK adequacy regulations or appropriate contractual safeguards, and
           complete any required assessment. Information about applicable safeguards can be requested using section 11.
         </p>
 
         <h2>9. How long we keep data</h2>
         <p>
-          Patient information is retained only as necessary to deliver the service and in line with the relevant GP
+          Patient information is retained only as necessary to deliver the contracted service and in line with the GP
           practice’s documented instructions and agreed DPA. Unapproved or pending documents are kept only for as long as
           necessary to complete or resolve the workflow, subject to the applicable retention schedule. Approved
           documents are removed in accordance with the agreed in-service deletion schedule.
         </p>
         <p>
-          Under the standard proposed DPA arrangements, unless otherwise agreed or legally required, active copies are
-          deleted within 30 calendar days after contract termination, expiry or an applicable written deletion
-          instruction. Residual protected backups expire within 90 calendar days of the same trigger. Backups are not
-          available for routine use, and outstanding deletion instructions are reapplied if a backup is restored.
-          Records held in the GP practice’s own clinical system are governed by the practice’s retention arrangements.
+          At contract termination, routine processing and access cease. Patient-identifiable information, including
+          clinical documents, extracted data, codes, AI inputs and outputs and identifiable audit or technical logs, is
+          returned where instructed and securely deleted from active storage within 30 calendar days; protected backups
+          expire within 90 calendar days. No routine patient-data retention continues beyond these deadlines. Backups are
+          not available for routine use, and deletion instructions are reapplied if a backup is restored.
+          Practice-specific anonymised operational statistics are used only during the contract and deleted at
+          termination. Records held in the GP practice’s own clinical system are governed by the practice’s retention
+          arrangements.
         </p>
 
         <div className="privacy-table-wrap">
@@ -307,15 +311,16 @@ export default function PrivacyPage() {
               <tr>
                 <td>User account information</td>
                 <td>
-                  While active and up to 12 months after closure, where necessary, subject to controller instructions
-                  where applicable.
+                  While active; revoke access when no longer authorised. Processor-held personal data follows controller
+                  instructions and the DPA, including contract-end deletion. Separate controller-held account records may
+                  be retained for up to 12 months after closure where necessary and lawful.
                 </td>
               </tr>
               <tr>
-                <td>Audit and technical logs</td>
+                <td>Product audit and technical logs</td>
                 <td>
-                  Up to 12 months for security and accountability, unless a shorter agreed processor retention period or
-                  a justified legal requirement applies.
+                  Rolling 12 months during the contract. On termination, processor-held personal data is subject to the
+                  DPA 30-day / 90-day backup deletion schedule; no routine post-contract patient-data retention.
                 </td>
               </tr>
               <tr>
@@ -334,9 +339,10 @@ export default function PrivacyPage() {
         </div>
 
         <p>
-          We may retain limited information longer where necessary to comply with law or preserve evidence for legal
-          claims. Retention of processor-held personal data remains subject to the controller’s instructions and
-          applicable law.
+          If binding law requires retention of processor-held data, only the legally required minimum is isolated and
+          deleted when that obligation ends. Separate controller-held corporate records may be retained longer where
+          necessary to comply with law or preserve evidence for legal claims. Retention of processor-held personal data
+          remains subject to the controller’s instructions and applicable law.
         </p>
 
         <h2>10. Your rights</h2>
@@ -370,14 +376,14 @@ export default function PrivacyPage() {
 
         <h2>13. Publication and changes</h2>
         <p>
-          This notice will be available on the official OvoTech website and through the application, including the login
+          This notice is made available on the official OvoTech website and through the application, including the login
           and user onboarding or registration process. Relevant website forms will link to the notice at the point of
           collection. GP practices remain responsible for providing privacy information to patients for data they
           control. OvoTech will assist practices with their transparency obligations where required.
         </p>
         <p>
           We review this notice at least annually and sooner if significant changes occur, including changes to
-          processing activities or purposes, product features, AI models or integrations, suppliers or sub-processors,
+          processing activities or purposes, product features, AI models or integrations, suppliers or subprocessors,
           legal requirements, retention periods, lawful bases, data-sharing arrangements, or findings from audits, DPIAs
           and security or privacy assessments.
         </p>
@@ -387,7 +393,7 @@ export default function PrivacyPage() {
         </p>
 
         <p className="privacy-doc-ref">
-          Document reference: OTN-PTN-002 | Version 1.1 | DPO approved 8 December 2026
+          Document reference: OTN-PTN-002 | Version 1.2 | DPO approved 15 December 2026
         </p>
 
         <p style={{ marginTop: '32px' }}>
